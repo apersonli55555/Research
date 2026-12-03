@@ -1,5 +1,7 @@
 # Science fair plan (GARSEF 2027)
 
+> **Update, 3 December 2026:** the owner is probably not entering the fair. At the owner's request, the AI assistant completed the minimum-detectable-shift experiment (step 4) as a test run; see `results/student_min_detectable_shift.md`. If you do enter later, the fair would treat that experiment as AI work, and it must be disclosed as such.
+
 This replaces `NEXT_STEPS.md` until the fair is over. One goal: enter the bridge project at GARSEF with one experiment that is clearly yours, and be able to defend every number on the board.
 
 **Time budget: about 15–20 hours in total, December 2026 to February 2027.** Schoolwork comes first. If school gets heavy, cut from this project before anything else.
