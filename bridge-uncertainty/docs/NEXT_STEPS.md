@@ -1,5 +1,7 @@
 # What to do next, in order
 
+> **Paused (3 December 2026).** Until the science fair, follow `docs/FAIR_PLAN.md` instead. It keeps only what the fair needs, sets a time budget, and lists the 2026–27 rules on AI use. The list below stays as a record.
+
 Tick each box. Keep a dated lab notebook (paper or a Google Doc) and write every step in your own words. That notebook is your proof that the work is yours.
 
 ## New: professor-style review (read this first)
