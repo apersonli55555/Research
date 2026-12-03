@@ -15,3 +15,4 @@ python scripts/run_sensitivity.py
 python scripts/run_kink_check.py
 python scripts/run_shared_threshold.py
 python scripts/make_figures.py
+python scripts/student_min_detectable_shift.py

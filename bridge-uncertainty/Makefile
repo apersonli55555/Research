@@ -2,8 +2,8 @@
 # Alternative without make: bash scripts/run_all_parallel.sh
 PY ?= python
 
-.PHONY: all test main robustness rolling stats sensitivity figures clean
-all: test main robustness rolling stats sensitivity figures
+.PHONY: all test main robustness rolling stats sensitivity figures mds clean
+all: test main robustness rolling stats sensitivity figures mds
 
 test:
 	$(PY) -m pytest -q
@@ -22,5 +22,7 @@ stats:
 	$(PY) scripts/paired_tests.py
 figures:
 	$(PY) scripts/make_figures.py
+mds:       # minimum detectable shift (synthetic shifts), ~4 min; writes fig9
+	$(PY) scripts/student_min_detectable_shift.py
 clean:
 	rm -rf data results/*.pkl results/*.log

@@ -22,8 +22,9 @@ python scripts/run_sensitivity.py    # hyperparameter sensitivity + physics-para
 python scripts/run_kink_check.py     # physics form vs a plain two-regime line (~1 min)
 python scripts/run_shared_threshold.py  # shared freezing threshold + slope by mode type (~3 min)
 python scripts/make_figures.py       # figures/ and results/summary.md
+python scripts/student_min_detectable_shift.py  # minimum detectable shift, fig9 (~4 min)
 ```
-Everything is seeded and deterministic. `results/summary.md` is regenerated from the CSVs, so every number in the paper should be traceable to a CSV row. Tests run automatically on GitHub (`.github/workflows/bridge-uncertainty-tests.yml`).
+Everything is seeded and deterministic. `results/summary.md` is regenerated from the CSVs, so every number in the paper should be traceable to a CSV row. Tests run automatically on GitHub (`.github/workflows/research-tests.yml` at the repository root).
 
 ## Layout
 ```
@@ -37,6 +38,7 @@ scripts/run_robustness.py   5 designed folds
 scripts/run_rolling.py      systematic rolling-origin windows
 scripts/paired_tests.py     paired statistical comparisons
 scripts/make_figures.py     all figures + results/summary.md
+scripts/student_min_detectable_shift.py  minimum detectable shift (synthetic shifts) -> fig9, results/student_min_detectable_shift.md
 docs/                       one-page summary, manuscript draft, ISEF board outline, LUMO email draft
 ```
 
