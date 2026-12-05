@@ -889,3 +889,17 @@ images, every present class as target, head = target alone vs target + 4, + 19 r
 all 80 COCO names): 186 comparisons, max |target score difference| 2.1e-6, boxes identical (0 px); with the guide equal to
 the head (stock) up to 0.958 (mean of per-comparison max 0.287). The earlier unrecorded "< 1e-6 / 6e-7" was too tight and
 is replaced by 2.1e-6 in the paper, NOVELTY.md and SUBMISSION_READINESS.md.
+
+## External check (5 Dec 2026, NOT used in the paper) — Windows/Radeon runner for a Grounding DINO Tiny method from another chat
+The owner received `Tiny_Radeon_Windows.zip` (SHA-256 0f3e2431…aba38) implementing a Tiny method that is not in this
+repository (bank with grouped punctuation states, a resolution rule, label-free per-class offsets, and CLIP crop scoring for
+rare classes). Every file was read before running it; `vocab_full.py`, `vocab_pilot.py`, `bank/followup.py`,
+`bank/full_image.py` and `bank/lvis_names.json` inside it are byte-identical to this repository. The owner ran it on one
+image (LVIS val 000000002658) on their AMD Radeon (DirectML probe max |diff| 2.7e-7; 29.7 s). Compared with the result
+shipped in the zip (`results/external_tiny_windows/`): same image, offsets, request, adapter and versions; 253 of 300
+detections identical to the last digit (all common/frequent classes); the other 47 are rare classes from the CLIP crop step
+and differ completely (owner: roller skate, Rollerblade, puncher, …; zip: trampoline ×31, boom microphone, burrito). None of
+those classes is labelled on the image (not positive, not in `neg_category_ids`), so LVIS AP on this image is unaffected.
+Open: whether the CLIP step is non-deterministic or the example came from other code (a repeat run on the same PC decides).
+The method's own results (`tiny_selective_confirm_v1`) and code have not been provided, so nothing about it enters the paper;
+the paper's statement that the bank fails on grounding-dino-tiny stands.
