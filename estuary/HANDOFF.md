@@ -1,7 +1,7 @@
 # Estuary handoff
 
 Handoff notes for the `estuary/` project in the `apersonli55555/Research` repo, so a new session can continue the work.
-Last updated 21 Dec 2026. Branch: `claude/exciting-albattani-lx4s2w`.
+Last updated 21 Dec 2026, after the file audit. Branch: `claude/exciting-albattani-lx4s2w`.
 
 ## 1. Project summary
 
@@ -132,22 +132,19 @@ There is no build step and nothing to install for the page.
 cd estuary && python3 -m http.server 8000   # then open http://localhost:8000/
 ```
 
-The cloud container used for this session has Chromium and Playwright preinstalled. Screenshot and error check used in this session:
+**Automated check:** `estuary/check.js` loads the page in headless Chromium at desktop (1360 px) and phone (400 px) widths, in light and dark mode. It:
+- reports any page or console errors
+- reports any sideways overflow (`scrollWidth` wider than the viewport)
+- saves screenshots of the 3D stage (full, handle, load test) and section 2
 
-```js
-// shot.js — node shot.js
-const { chromium } = require('playwright');
-(async () => {
-  const b = await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});
-  const p = await b.newPage({viewport:{width:1360,height:900}});
-  p.on('pageerror', e => console.log('pageerror', e.message));
-  await p.goto('file:///home/user/Research/estuary/index.html', {waitUntil:'networkidle'});
-  await p.waitForTimeout(2500);
-  console.log('scrollWidth', await p.evaluate(()=>document.documentElement.scrollWidth));
-  await (await p.$('#stage')).screenshot({path:'stage.png'});
-  await b.close();
-})();
+It exits 1 if any check fails. It needs Playwright and Chromium, which the cloud container has preinstalled. Elsewhere, run `npm i playwright && npx playwright install chromium`. It also needs internet for the CDN scripts and fonts.
+
+```bash
+node estuary/check.js                 # screenshots go to estuary/check-out/ (git-ignored)
+node estuary/check.js /some/other/dir # or choose where they go
 ```
+
+Last run (21 Dec 2026): all four combinations had scrollWidth equal to the viewport and no errors, and it printed `CHECK PASSED`.
 
 **To republish the artifact,** use the Artifact tool with `file_path` set to `estuary/index.html`.
 - From a new conversation, also pass `url: https://claude.ai/artifact/JqPpUsPpvPMjY4kRMYymAh`, and run `action: "read"` first, or a new URL gets created.
@@ -214,6 +211,8 @@ const { chromium } = require('playwright');
     - `frame()`: the animation loop, with load-test bend, explode, detach, sway pivot and line through the guide rings
     - public API `three.finish()`, `three.trim()`, `three.colors()` and `three.rebuild(key)`
 - `estuary/HANDOFF.md` is this file.
+- `estuary/check.js` is the Playwright check script described in section 6.
+- `estuary/.gitignore` ignores `check-out/`, the screenshot folder `check.js` writes by default.
 - `AGENTS.md` (repo root) sets the commit-attribution rules for AI assistants.
 - The repo's other projects (`castlab/`, `bridge-uncertainty/`, `sensor-thermal-cal/`, the root `index.html`) were not touched this session.
 
