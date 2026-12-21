@@ -138,7 +138,7 @@ No `Co-Authored-By`, session links or "Generated with" lines.
 
 - **`hangar` repo contributors sidebar** still listed "claude" even though GitHub's API (`/repos/apersonli55555/hangar/contributors`) returns only `apersonli55555` and `hangar-bot`. It's a GitHub cache problem; free accounts can't open a support ticket for it. Options: wait, ask on GitHub Community, or re-import the repo as was done for Research (that would drop its 11 pull requests and require reconnecting `hangar-bot`).
 - **Is the fishing-time score useful?** Not validated beyond the per-user backtest.
-- **Separate project, not in this repo:** the AOR paper revision materials (expert review PDF, 100-step tracker, drafts, `drafts.py`, `build_xlsx.py`, their own `HANDOFF.md`) were staged for a new private repo `apersonli55555/project-handoffs`. That repo had **not** been created when this file was written, so those files may not have been saved. Its open questions: which repo holds the paper and code; which AI tools were used; the special issue's exact title and 15 January 2027 deadline; whether Chen et al. (arXiv 2611.10956) really compares no-trade bands; 17 reviewer-computed numbers still need rerunning in the author's pipeline.
+- **Separate project, not in this repo:** the AOR paper revision materials (expert review PDF, 100-step tracker, drafts, `drafts.py`, `build_xlsx.py`, their own `HANDOFF.md`) were staged for a new private repo `apersonli55555/project-handoffs`. That repo had **not** been created by the end of the session (checked again on 21 December 2026), so those files were **not saved** anywhere on GitHub; recover them from the original uploads if needed. Its open questions: which repo holds the paper and code; which AI tools were used; the special issue's exact title and 15 January 2027 deadline; whether Chen et al. (arXiv 2611.10956) really compares no-trade bands; 17 reviewer-computed numbers still need rerunning in the author's pipeline.
 
 ---
 
@@ -166,6 +166,7 @@ All paths are inside `castlab/`.
 | `tests/run.js` | 101 | 65 numerical checks against closed-form and published values |
 | `tests/browser_smoke.cjs` | 54 | Playwright walk-through of every section |
 | `README.md` | | Feature list, data sources and verification summary |
+| `HANDOFF.md` | | This file: status, decisions, next steps and how to run, for a new session |
 | `/AGENTS.md` (repo root) | | Commit-attribution rules for AI assistants |
 
 **Browser storage keys** (not secrets): `localStorage` `castlab.users.v1`, `castlab.session.v1`, `castlab.data.<userId>`, `castlab.theme`; `sessionStorage` caches `castlab.wx.*`, `castlab.ens.*`, `castlab.wt.*`, `castlab.tsp.*`, `castlab.tall.*`.
