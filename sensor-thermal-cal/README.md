@@ -1,6 +1,6 @@
 # Honest error bars for temperature calibration of a low-cost motion sensor
 
-**Status: no real measurements yet.** Everything in `results/simulated/` and `figures/simulated/` comes from invented data and exists only to test the code. It is stamped as such and must never be reported as a result.
+**Status: hardware working, no results yet.** One sensor has made one real recording: a 32-minute hardware test at room temperature (26 November 2026), which passed every check in `tools/check_recording.py`. There are no fridge, freezer or warm recordings yet, so the question below is still unanswered. Everything in `results/simulated/` and `figures/simulated/` comes from invented data and exists only to test the code. It is stamped as such and must never be reported as a result.
 
 ## The question
 Low-cost motion sensors (accelerometers and gyroscopes) drift as their temperature changes. The usual fix is to calibrate the drift over some temperature range and subtract it. Any uncertainty quoted for the corrected reading is then trusted at whatever temperature the sensor later meets.
@@ -34,8 +34,8 @@ python scripts/run_analysis.py
 ```
 
 ## What has and hasn't been checked
-- **Firmware:** compiles for Arduino Uno and for ESP32 (checked with arduino-cli). Its source also runs on a PC against a fake sensor chip (`tests/host_mock`), and a test checks that its output matches the fake values exactly: averaging, standard deviations, one line per second, two sensors. It has **not been run on real hardware**, so real wiring, I2C timing and the chip itself are untested. Do the sanity checks in the experiment plan.
-- **Logger:** tested through a pseudo serial port with the firmware's output: it records every line, ignores a cut-off line, and refuses to overwrite a recording. Not tested with a real USB port.
+- **Firmware:** compiles for Arduino Uno and for ESP32 (checked with arduino-cli). Its source also runs on a PC against a fake sensor chip (`tests/host_mock`), and a test checks that its output matches the fake values exactly: averaging, standard deviations, one line per second, two sensors. It also **runs on a real ESP32 with one real sensor**, at room temperature only. Two real sensors at once, and cold or warm conditions, are untested.
+- **Logger:** tested through a pseudo serial port with the firmware's output: it records every line, ignores a cut-off line, and refuses to overwrite a recording. It has also made one 32-minute recording over a real USB port on Windows, with no gaps. Longer runs are untested.
 - **Analysis:** 8 automated tests pass in total; the full pipeline runs on simulated recordings in the logger's file format. On simulated data, coverage inside the calibration range is 0.88–0.92 for a 0.90 target, which shows the code is wired correctly. It says nothing about real sensors.
 
 ## Methods in brief

@@ -1,6 +1,6 @@
 # Getting going again, and the first fridge run
 
-Everything here assumes the setup that already works: one sensor, the breadboard, the ESP32 on COM5, and Python installed.
+Everything here assumes the setup that already works: one sensor, the breadboard, the ESP32 on COM8 (check this each time, see Part A step 3), and Python installed.
 
 ---
 
@@ -16,14 +16,14 @@ Everything here assumes the setup that already works: one sensor, the breadboard
 
    On the ESP32: red on **3V3**, olive-brown on **GND**, orange on **D22**, yellow on **D21**. Push any loose wire back in.
 2. **Plug the ESP32 into the laptop.** The red **PWR** light on the ESP32 and the small red light on the sensor should both come on.
-3. **Check the COM port.** It was COM5, but Windows sometimes changes it.
+3. **Check the COM port.** It was last on COM8 (before that, COM5), because Windows sometimes changes it. If yours is different, use your number in place of COM8 in every command below.
    - Open the Arduino IDE and look at the bottom right: it says "ESP32 Dev Module on COMx".
    - Or open Windows **Device Manager → Ports (COM & LPT)** and look for "USB-SERIAL CH340 (COMx)".
 4. **Optional quick test:** in the Arduino IDE, open the Serial Monitor (top-right icon), set 115200 baud, and press **EN** on the ESP32. You should see `# sensor 0x68 found` and a line every second. **Then close the Serial Monitor**, or the recording step can't use the port.
 5. **Open the black command window in the right folder.** In File Explorer, go to **Documents → Arduino → Research-main → sensor-thermal-cal**, click the address bar, type `cmd` and press Enter.
 6. **Record** (give every recording a **new name**, with the date):
    ```
-   py tools/log_serial.py --port COM5 --run 2026-11-25_room1 --unit 0x68=A --orientation natural
+   py tools/log_serial.py --port COM8 --run 2026-11-25_room1 --unit 0x68=A --orientation natural
    ```
    Press **Ctrl + C** to stop.
 7. **Check every recording right after you make it:**
@@ -64,7 +64,7 @@ Also read and sign `PREREGISTRATION.md` **before** the first real (fridge or fre
 7. **Place the bag on the table** next to the fridge, plug the USB cable into the laptop, and check that both red lights are on.
 8. **Start recording** (new name each time):
    ```
-   py tools/log_serial.py --port COM5 --run 2026-11-25_fridge1 --unit 0x68=A --orientation natural --note "fridge run 1"
+   py tools/log_serial.py --port COM8 --run 2026-11-25_fridge1 --unit 0x68=A --orientation natural --note "fridge run 1"
    ```
 9. **Wait 15 minutes without touching anything.** This lets the board warm up after power-on. Write down the time and the thermometer reading.
 
@@ -92,7 +92,7 @@ Also read and sign `PREREGISTRATION.md` **before** the first real (fridge or fre
 ---
 
 ## If something goes wrong
-- **"could not open port":** the Arduino Serial Monitor is open. Close it.
+- **"could not open port":** either the Arduino Serial Monitor is open (close it), or the COM number has changed. The logger lists the ports it found; use the one that says "USB-SERIAL CH340".
 - **"already exists":** use a new `--run` name. Never delete or edit a recording.
 - **The red lights don't come on:** check the red and olive-brown wires on the ESP32 (3V3 and GND) and in breadboard columns 1 and 3.
 - **The laptop went to sleep mid-run:** the recording stops. Note the time and start a new run another day.

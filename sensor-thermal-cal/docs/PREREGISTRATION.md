@@ -29,3 +29,18 @@ Other calibration ranges, other α, per-axis accelerometer analysis with a six-p
 
 ## Signed
 Name: ____________________  Date: ____________
+
+---
+
+## Dated notes (added below the original text, which is unchanged)
+
+### Note 1: the room-temperature test came before signing
+*DRAFT, prepared by the AI assistant on 28 December 2026. Not in force until the owner has checked it, corrected anything wrong, removed this line and signed below.*
+
+- **What happened.** This file says to commit it before the first real recording. It was committed in time but not signed. One recording, `2026-11-26_room1`, was made on 26 November 2026 before signing.
+- **What that recording is.** A 32-minute test, at 25.1–25.3 °C, of whether the wiring, firmware and logger work.
+- **What has been seen from it.** The output of `tools/check_recording.py`: timing, gravity (0.9553 g), mean gyroscope reading, stillness and temperature range. It contains no cold or warm data, so it cannot show whether H2, H3 or H4 is true.
+- **What will be done with it.** It is a hardware test only. It will be left out of the analysis and will not count towards the minimum of 6 runs per sensor. The files will be kept, unedited, outside `data/raw/`, because the analysis loads every recording in that folder.
+- **What has not changed.** The hypotheses and fixed analysis choices above are the same as before the recording.
+
+Checked and agreed by: ____________________  Date: ____________

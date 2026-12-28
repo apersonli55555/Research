@@ -1,6 +1,6 @@
 # HANDOFF: sensor-thermal-cal
 
-Last updated 2026-12-21. This note lets someone with no memory of earlier sessions (a person or an AI assistant) pick up the project exactly where it stopped. It covers only this folder. The repo `apersonli55555/research` also holds `bridge-uncertainty/` (a finished project) and `castlab/`.
+Last updated 2026-12-28. This note lets someone with no memory of earlier sessions (a person or an AI assistant) pick up the project exactly where it stopped. It covers only this folder. The repo `apersonli55555/research` also holds `bridge-uncertainty/` (a finished project) and `castlab/`.
 
 **Read first if you are an AI assistant:** `../AGENTS.md`. The owner must be the only author. Set `git config user.name "apersonli55555"` and `git config user.email "apersonli55555@gmail.com"` before committing. Add no `Co-Authored-By`, session links or "Generated with" lines. Check `git log --format='%an <%ae> | %cn'` before pushing. The owner also said, in their words: "never add claude as a contibuter". Their original rules still apply: "never fabricate data, results, citations, or novelty claims. Be honest about whether results are strong enough for each journal. Explain every method so I understand it and do real work myself." The owner is a high-school student and new to electronics, so explain steps in simple words, one at a time.
 
@@ -72,6 +72,9 @@ The project grew out of a long chat that started with the bridge project.
 11. **Side project.** An "ESP32 thermostat" chat was started as a separate session, and a shopping list was given: OLED screen, AHT20 sensor, buttons, a 5 V relay and a 5 V fan.
     - That is separate from this research. The relay only ever switches the 5 V fan, never mains or house HVAC.
 12. **This handoff file.**
+13. **Docs session, 2026-12-28.** No new measurements and no code changes.
+    - Drafted Note 1 at the bottom of `docs/PREREGISTRATION.md`, about the room test being made before signing. The original text is unchanged. The note is a **draft** until the owner checks and signs it.
+    - Updated the README status, and changed COM5 to COM8 in the fridge guide.
 
 ## 3. Current status
 
@@ -82,14 +85,14 @@ The project grew out of a long chat that started with the bridge project.
 
 **Half-done:**
 - Only 1 of the roughly 9–12 planned recordings exists, and it is a short room-temperature test. No fridge, freezer or warm runs yet.
-- `docs/PREREGISTRATION.md` is **not signed**. It must be signed and committed before the first fridge or freezer run.
+- `docs/PREREGISTRATION.md` is **not signed**. It must be signed and committed before the first fridge or freezer run. There are two signature lines: the original one and the one under draft Note 1. The repo is public, so the owner may prefer to sign with their GitHub username.
 - The second sensor (0x69) is not wired. The pre-registration says at least 6 runs per sensor and 2 sensors before looking at results.
 - Real recordings are not in git (see section 7).
 
 **Stale or broken:**
-- `README.md` still says "no real measurements yet" and "has not been run on real hardware". Both are out of date: the firmware and logger now work on real hardware, and one room recording exists.
-- `docs/RESTART_AND_FRIDGE_RUN.md` says **COM5** throughout. The port is now **COM8**; always check it first.
-- That guide also points to the folder `Documents → Arduino → Research-main → sensor-thermal-cal`, which is a ZIP download, not a git clone. Pulled updates won't appear there.
+- `docs/EXPERIMENT_PLAN.md` line 37 still says the firmware "has never been run on real hardware". It now has, with one sensor at room temperature.
+- The COM port can change again. It was last **COM8**; always check it first.
+- `docs/RESTART_AND_FRIDGE_RUN.md` points to the folder `Documents → Arduino → Research-main → sensor-thermal-cal`, which is a ZIP download, not a git clone. Pulled updates won't appear there.
 - The professor emails sent on 9 Nov (in `../bridge-uncertainty/`, OUTREACH_LOG) link to the old repo, which is now private, so those links are broken. Use https://github.com/apersonli55555/research instead.
 
 ## 4. Key decisions and why
@@ -130,7 +133,7 @@ The project grew out of a long chat that started with the bridge project.
 ## 5. Next steps, in priority order
 
 1. **Get the probe thermometer** (options in `docs/PARTS.md`), about 5 silica gel packets, a large zip bag and a small foam box or insulated lunch bag.
-2. **Read and sign `docs/PREREGISTRATION.md`** (name and date at the bottom) and commit it before any cold run.
+2. **Read and sign `docs/PREREGISTRATION.md`** and commit it before any cold run. Check draft Note 1 at the bottom, correct it if needed, delete its DRAFT line, then sign both places.
 3. **First fridge run**, following `docs/RESTART_AND_FRIDGE_RUN.md` Part C. Takes about 5½ h:
    - 15 min on the table;
    - 2 h in the fridge;
@@ -139,9 +142,9 @@ The project grew out of a long chat that started with the bridge project.
    Use the current COM port and a new run name, for example `2026-11-28_fridge1` or the actual date. Run `check_recording.py` straight after. Write down times and thermometer readings in a notebook.
 4. **Keep recording** until there are about 9 runs or more, mixing freezer, fridge and warm runs in mixed order.
 5. **Wire the second sensor at 0x69:** AD0 to 3.3 V, sharing SDA, SCL, VCC and GND on the breadboard. Add `--unit 0x69=B` when recording. This meets the pre-registered "2 sensors" rule.
-6. **Back up the data:** put `data/raw/*.csv` and `*.json` in git, or at least somewhere other than one laptop (see section 7).
+6. **Back up the data (do this first; it takes minutes):** put `data/raw/*.csv` and `*.json` in git, or at least somewhere other than one laptop (see section 7).
 7. **After about 6 runs per sensor:** run `py scripts/run_analysis.py` and review `results/` and `figures/` honestly against the pre-registration.
-8. **Tidy the stale docs:** update the README status and replace COM5 in the restart guide (section 3).
+8. **Tidy the stale docs:** the README and restart guide were done on 2026-12-28; `docs/EXPERIMENT_PLAN.md` line 37 is left (section 3).
 9. **Writing:** fair board, then NHSJS, and judge whether the results are strong enough for RSI using `docs/JOURNAL_NOTES.md`. Follow-up emails to professors are optional and need the owner's explicit OK; never send them unasked.
 
 ## 6. How to run, build and test
@@ -200,7 +203,8 @@ python scripts/run_analysis.py --simulated
 - **Gravity 0.9553 g is close to the checker's lower limit of 0.95.** It passes. But a run that reads slightly lower (cold can shift the scale) would show CHECK for gravity even if nothing is wrong.
   - The analysis uses the magnitude *change*, so this matters only for the checker.
   - Decide before cold runs whether to widen the limit. If you change it, write down why, and do it before the data comes in.
-- **The first 30-min recording is shorter than the 600-s warm-up plus useful data.** That is fine as a hardware test, but it may not count as an analysis run. Decide whether it goes into `data/raw` for the analysis or is moved to a separate "tests" folder before running `run_analysis.py`.
+- **Is the first recording (32 min) analysis data or only a hardware test?** Draft Note 1 in the pre-registration proposes: a hardware test only, left out of the analysis. The owner has not confirmed this yet.
+  - If confirmed, move both files out of `data/raw/` on the laptop (for example to `data/hardware_tests/`) before running `run_analysis.py`, which loads every CSV in `data/raw/`.
 - **Second sensor:** the sensors came as a pack of 4 GY-521 boards (`docs/PARTS.md` item 1), so a second one should be on hand, but it hasn't been wired or tested. Wiring two on one breadboard needs AD0 on the second board tied to 3.3 V.
 - **Thermometer:** the first choice was out of stock. Alternatives are in `docs/PARTS.md`. Not confirmed as ordered.
 - **Fridge cable:** a flat USB cable through the fridge door seal is assumed to be fine. Check the door still closes fully.
@@ -224,7 +228,7 @@ python scripts/run_analysis.py --simulated
 | `tests/test_hardware_chain.py` + `tests/host_mock/` | 2 tests: compile the real `.ino` against a fake `Wire`/`Arduino` with g++ and compare its output; logger and loader through a pseudo serial port. |
 | `docs/EXPERIMENT_PLAN.md` | Parts, wiring (including the 2-sensor note), protocol, safety, sanity checks. |
 | `docs/RESTART_AND_FRIDGE_RUN.md` | Part A: restart after unplugging. Part B: what to prepare. Part C: the fridge run step by step. |
-| `docs/PREREGISTRATION.md` | Hypotheses and fixed analysis choices. **Unsigned.** |
+| `docs/PREREGISTRATION.md` | Hypotheses and fixed analysis choices, plus draft Note 1. **Unsigned.** |
 | `docs/JOURNAL_NOTES.md` | Fit to RSI and NHSJS, and what is still missing. |
 | `docs/PARTS.md` | Parts with Amazon links, including thermometer options. |
 | `docs/wiring_one_sensor.png`, `docs/make_wiring_diagram.py` | Wiring picture and the script that draws it. |
