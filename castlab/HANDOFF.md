@@ -87,9 +87,7 @@ Read this first. It assumes no memory of earlier chats.
 
 ## 5. Next steps, in priority order
 
-1. **Delete two leftover branches** in `apersonli55555/Research` by hand on GitHub (Branches page, trash icon). The owner approved both deletions, but GitHub refused them from the assistant's cloud session (HTTP 403, last tried 31 December 2026).
-   - `claude/blissful-mayer-y3gaf5`: every commit is on `main`.
-   - `claude/confident-mccarthy-wgqgtl`: identical to `hwm-stock-pitch`.
+1. **Branch cleanup is done; nothing left to delete.** The owner deleted `claude/blissful-mayer-y3gaf5` (all on `main`) and `claude/confident-mccarthy-wgqgtl` (identical to `hwm-stock-pitch`) by 31 December 2026.
 
    **Keep the other `claude/*` branches.** Each holds commits that are not on `main`, `fall-detection` or `hwm-stock-pitch` (checked 28 December 2026):
    - `claude/beautiful-brown-gdjzcq`: vision research and paper, 143 such commits. An earlier version of this file wrongly said it was safe to delete.
