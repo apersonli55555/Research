@@ -87,7 +87,17 @@ Read this first. It assumes no memory of earlier chats.
 
 ## 5. Next steps, in priority order
 
-1. **Delete leftover branches** in `apersonli55555/Research` on GitHub (Branches page, trash icon): `claude/beautiful-brown-gdjzcq`, `claude/confident-mccarthy-wgqgtl`, `claude/blissful-mayer-y3gaf5`. Their contents are already on `fall-detection`, `hwm-stock-pitch` and `main`. Keep `claude/happy-meitner-opo2yj` (the bridge study) until professor email threads are finished, because those emails link to it. Two other branches, `claude/exciting-albattani-lx4s2w` and `claude/sleepy-ride-s62ae2`, came from other sessions; check them before deleting. (Branch deletion from this session was refused with HTTP 403.)
+1. **Delete two leftover branches** in `apersonli55555/Research` by hand on GitHub (Branches page, trash icon). The owner approved both deletions, but GitHub refused them from the assistant's cloud session (HTTP 403, last tried 31 December 2026).
+   - `claude/blissful-mayer-y3gaf5`: every commit is on `main`.
+   - `claude/confident-mccarthy-wgqgtl`: identical to `hwm-stock-pitch`.
+
+   **Keep the other `claude/*` branches.** Each holds commits that are not on `main`, `fall-detection` or `hwm-stock-pitch` (checked 28 December 2026):
+   - `claude/beautiful-brown-gdjzcq`: vision research and paper, 143 such commits. An earlier version of this file wrongly said it was safe to delete.
+   - `claude/exciting-albattani-lx4s2w`: Estuary pitch, 5 such commits.
+   - `claude/sleepy-ride-s62ae2`: newer bridge project work, 4 such commits.
+   - `claude/happy-meitner-opo2yj`: bridge study. Emails to professors link to it.
+
+   Before deleting any branch, check that this prints nothing: `git log origin/<branch> --not origin/main origin/fall-detection origin/hwm-stock-pitch`.
 2. **If this becomes a CS50x final project:** build a part yourself, for example a Python Flask + SQL backend that stores catches so users can see each other's reports. Cite AI use in code comments and the README.
 3. Shared catch reports between CastLab users (needs that backend).
 4. Validate the fishing-time score once users have logged enough trips (`backtest()` in `field.js` already does the per-user check).
